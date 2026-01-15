@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Aromaker - Dispensadores y Jaboneras</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .contact-section {
+            background: #f8f9fa;
+            padding: 40px;
+            text-align: center;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1em;
+        }
+
+        .contact-item svg {
+            width: 24px;
+            height: 24px;
+            fill: #667eea;
+        }
+
+        .steps-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 40px;
+        }
+
+        .steps-section h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .step-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: white;
+            color: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        .step-card h3 {
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+
+        .products-section {
+            padding: 40px;
+        }
+
+        .products-section h2 {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .search-bar {
+            max-width: 600px;
+            margin: 0 auto 30px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border: 2px solid #ddd;
+            border-radius: 30px;
+            font-size: 1em;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            background: #f8f9fa;
+            padding: 20px;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-category {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-bottom: 10px;
+        }
+
+        .product-name {
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+            min-height: 50px;
+        }
+
+        .product-sku {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .product-prices {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .price-label {
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .product-observation {
+            background: #fff3cd;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.9em;
+            color: #856404;
+            margin-top: 10px;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 1000;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+        }
+
+        .whatsapp-float svg {
+            width: 35px;
+            height: 35px;
+            fill: white;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌸 AROMAKER</h1>
+            <p>Catálogo de Dispensadores y Jaboneras</p>
+        </header>
+
+        <div class="contact-section">
+            <h2>📞 Información de Contacto</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    <span><strong>Email:</strong> leonardo@aromaker.cl</span>
+                </div>
+                <div class="contact-item">
+                    <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                    <span><strong>WhatsApp:</strong> +56 2 3347 5040</span>
+                </div>
+                <div class="contact-item">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    <span><strong>Contacto:</strong> Leonardo Castro</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="steps-section">
+            <h2>📋 Pasos para Solicitar Cotización</h2>
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Explora el Catálogo</h3>
+                    <p>Navega por nuestros productos y encuentra lo que necesitas</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Anota los Códigos SKU</h3>
+                    <p>Guarda los códigos de los productos que te interesan</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Contáctanos</h3>
+                    <p>Envíanos un mensaje por WhatsApp o email con los códigos</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Recibe tu Cotización</h3>
+                    <p>Te enviaremos una cotización personalizada rápidamente</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="products-section">
+            <h2>🛍️ Nuestros Productos</h2>
+            
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="🔍 Buscar productos..." onkeyup="searchProducts()">
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Los productos se cargarán aquí -->
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 AROMAKER - Sociedad de Inversiones Fucas SPA</p>
+            <p>Todos los derechos reservados</p>
+        </footer>
+    </div>
+
+    <a href="https://wa.me/56233475040?text=Hola,%20me%20interesa%20solicitar%20una%20cotización" target="_blank" class="whatsapp-float" title="Contactar por WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    </a>
+
+    <script>
+        // URL del archivo JSON en GitHub (actualízalo después de subirlo)
+        const DATA_URL = 'products.json';
+
+        // Cargar productos desde GitHub
+        async function loadProducts() {
+            try {
+                const response = await fetch(DATA_URL);
+                if (response.ok) {
+                    const products = await response.json();
+                    renderProducts(products);
+                } else {
+                    // Si no existe el archivo JSON, usar productos por defecto
+                    loadDefaultProducts();
+                }
+            } catch (error) {
+                console.log('Usando productos por defecto');
+                loadDefaultProducts();
+            }
+        }
+
+        function loadDefaultProducts() {
+            const products = [
+                {
+                    category: 'DISPENSADOR',
+                    description: 'DISPENSADOR JABÓN LÍQUIDO/ALCOHOL GEL BLANCO 500ML',
+                    sku: 'FC10023',
+                    priceDetail: 6490,
+                    priceMajor: 5490,
+                    observations: 'MAYOR DESDE 6 UNIDADES',
+                    image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"%3E%3Crect fill="%23f0f0f0" width="200" height="300"/%3E%3Cpath fill="%23fff" d="M60 50h80v200H60z"/%3E%3Ccircle fill="%23667eea" cx="100" cy="150" r="30"/%3E%3Ctext x="100" y="280" font-size="16" fill="%23666" text-anchor="middle"%3E500ML Blanco%3C/text%3E%3C/svg%3E'
+                },
+                {
+                    category: 'DISPENSADOR',
+                    description: 'DISPENSADOR JABÓN LÍQUIDO/ALCOHOL GEL NEGRO 500ML',
+                    sku: 'FC10024',
+                    priceDetail: 6490,
+                    priceMajor: 5490,
+                    observations: 'MAYOR DESDE 6 UNIDADES',
+                    image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"%3E%3Crect fill="%23f0f0f0" width="200" height="300"/%3E%3Cpath fill="%23333" d="M60 50h80v200H60z"/%3E%3Ccircle fill="%23667eea" cx="100" cy="150" r="30"/%3E%3Ctext x="100" y="280" font-size="16" fill="%23666" text-anchor="middle"%3E500ML Negro%3C/text%3E%3C/svg%3E'
+                },
+                {
+                    category: 'DISPENSADOR',
+                    description: 'DISPENSADOR JABÓN LÍQUIDO/ALCOHOL GEL BLANCO 800ML STREET (NOBRE)',
+                    sku: 'FC12466',
+                    priceDetail: 6990,
+                    priceMajor: 5990,
+                    observations: 'MAYOR DESDE 6 UNIDADES',
+                    image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"%3E%3Crect fill="%23f0f0f0" width="200" height="300"/%3E%3Cpath fill="%23fff" d="M50 30h100v240H50z"/%3E%3Ccircle fill="%23667eea" cx="100" cy="150" r="35"/%3E%3Ctext x="100" y="285" font-size="14" fill="%23666" text-anchor="middle"%3E800ML Street%3C/text%3E%3C/svg%3E'
+                },
+                {
+                    category: 'DISPENSADOR',
+                    description: 'DISPENSADOR JABÓN LÍQUIDO/ALCOHOL GEL NEGRO 800ML STREET (NOBRE)',
+                    sku: 'FC12467',
+                    priceDetail: 6990,
+                    priceMajor: 5990,
+                    observations: 'MAYOR DESDE 6 UNIDADES',
+                    image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"%3E%3Crect fill="%23f0f0f0" width="200" height="300"/%3E%3Cpath fill="%23333" d="M50 30h100v240H50z"/%3E%3Ccircle fill="%23667eea" cx="100" cy="150" r="35"/%3E%3Ctext x="100" y="285" font-size="14" fill="%23666" text-anchor="middle"%3E800ML Street%3C/text%3E%3C/svg%3E'
+                },
+                {
+                    category: 'DISPENSADOR',
+                    description: 'DISPENSADOR JABÓN LÍQUIDO/ALCOHOL GEL NEGRO 800ML',
+                    sku: 'FC10019',
+                    priceDetail: 7490,
+                    priceMajor: 6490,
+                    observations: 'MAYOR DESDE 6 UNIDADES',
+                    image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"%3E%3Crect fill="%23f0f0f0" width="200" height="300"/%3E%3Cpath fill="%23222" d="M50 30h100v240H50z"/%3E%3Crect fill="%23667eea" x="80" y="120" width="40" height="60" rx="5"/%3E%3Ctext x="100" y="285" font-size="16" fill="%23666" text-anchor="middle"%3E800ML%3C/text%3E%3C/svg%3E'
+                },
+                {
+                    category: 'JABONERA',
+                    description: 'JABONERA PUSH 400ML NEGRA',
+                    sku: 'FC10029',
+                    priceDetail: 8990,
+                    priceMajor: 7990,
+                    observations: 'MAYOR DESDE 6 UNIDADES',
+                    image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"%3E%3Crect fill="%23f0f0f0" width="200" height="300"/%3E%3Ccircle fill="%23333" cx="100" cy="100" r="50"/%3E%3Crect fill="%23444" x="75" y="140" width="50" height="120" rx="10"/%3E%3Ccircle fill="%23667eea" cx="100" cy="80" r="15"/%3E%3Ctext x="100" y="285" font-size="16" fill="%23666" text-anchor="middle"%3EPush 400ML%3C/text%3E%3C/svg%3E'
+                },
+                {
+                    category: 'JABONERA',
+                    description: 'JABONERA PUSH 1000ML',
+                    sku: 'FC10006',
+                    priceDetail: 8990,
+                    priceMajor: 7990,
+                    observations: 'MAYOR DESDE 6 UNIDADES',
+                    image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"%3E%3Crect fill="%23f0f0f0" width="200" height="300"/%3E%3Ccircle fill="%23ddd" cx="100" cy="80" r="60"/%3E%3Crect fill="%23e0e0e0" x="70" y="130" width="60" height="140" rx="10"/%3E%3Ccircle fill="%23667eea" cx="100" cy="60" r="18"/%3E%3Ctext x="100" y="285" font-size="16" fill="%23666" text-anchor="middle"%3EPush 1000ML%3C/text%3E%3C/svg%3E'
+                },
+                {
+                    category: 'DISPENSADOR',
+                    description: 'DISPENSADOR JABÓN LÍQUIDO/ALCOHOL GEL FRONTAL ACERO INOXIDABLE PULIDO 800 ML',
+                    sku: 'FC10020',
+                    priceDetail: 16990,
+                    priceMajor: 14990,
+                    observations: 'MAYOR DESDE 6 UNIDADES',
+                    image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"%3E%3Crect fill="%23f0f0f0" width="200" height="300"/%3E%3Cpath fill="url(%23metalGrad)" d="M60 40h80v220H60z"/%3E%3Cdefs%3E%3ClinearGradient id="metalGrad" x1="0%25" y1="0%25" x2="100%25" y2="100%25"%3E%3Cstop offset="0%25" stop-color="%23c0c0c0"/%3E%3Cstop offset="50%25" stop-color="%23e8e8e8"/%3E%3Cstop offset="100%25" stop-color="%23c0c0c0"/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill="%23667eea" x="85" y="130" width="30" height="40" rx="3"/%3E%3Ctext x="100" y="285" font-size="14" fill="%23666" text-anchor="middle"%3EAcero Inox%3C/text%3E%3C/svg%3E'
+                },
+                {
+                    category: 'DISPENSADOR',
+                    description: 'DISPENSADOR JABÓN LÍQUIDO/ALCOHOL GEL FRONTAL ACERO INOXIDABLE NEGRO 800 ML',
+                    sku: 'FC10021',
+                    priceDetail: 16990,
+                    priceMajor: 14990,
+                    observations: 'MAYOR DESDE 6 UNIDADES',
+                    image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"%3E%3Crect fill="%23f0f0f0" width="200" height="300"/%3E%3Cpath fill="%23222" d="M60 40h80v220H60z"/%3E%3Crect fill="%23667eea" x="85" y="130" width="30" height="40" rx="3"/%3E%3Ctext x="100" y="285" font-size="14" fill="%23666" text-anchor="middle"%3EAcero Negro%3C/text%3E%3C/svg%3E'
+                },
+                {
+                    category: 'JABONERA',
+                    description: 'JABONERA ACERO VERTICAL 500ML BRILLANTE',
+                    sku: 'FC10015',
+                    priceDetail: 7990,
+                    priceMajor: 6990,
+                    observations: 'MAYOR DESDE 6 UNIDADES',
+                    image: 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300"%3E%3Crect fill="%23f0f0f0" width="200" height="300"/%3E%3Cellipse fill="url(%23metalGrad2)" cx="100" cy="150" rx="40" ry="100"/%3E%3Cdefs%3E%3ClinearGradient id="metalGrad2" x1="0%25" y1="0%25" x2="100%25" y2="0%25"%3E%3Cstop offset="0%25" stop-color="%23c0c0c0"/%3E%3Cstop offset="50%25" stop-color="%23fff"/%3E%3Cstop offset="100%25" stop-color="%23c0c0c0"/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle fill="%23667eea" cx="100" cy="100" r="12"/%3E%3Ctext x="100" y="285" font-size="14" fill="%23666" text-anchor="middle"%3EVertical 500ML%3C/text%3E%3C/svg%3E'
+                }
+            ];
+            renderProducts(products);
+        }
+
+        // Renderizar productos
+        function renderProducts(products) {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+
+            products.forEach((product) => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <img src="${product.image}" alt="${product.description}" class="product-image">
+                    <div class="product-info">
+                        <span class="product-category">${product.category}</span>
+                        <div class="product-name">${product.description}</div>
+                        <div class="product-sku">SKU: ${product.sku}</div>
+                        <div class="product-prices">
+                            <div>
+                                <div class="price-label">Precio Detalle</div>
+                                <div class="price">$${product.priceDetail.toLocaleString('es-CL')}</div>
+                            </div>
+                            <div>
+                                <div class="price-label">Precio Mayor</div>
+                                <div class="price">$${product.priceMajor.toLocaleString('es-CL')}</div>
+                            </div>
+                        </div>
+                        ${product.observations ? `<div class="product-observation">ℹ️ ${product.observations}</div>` : ''}
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Buscar productos
+        function searchProducts() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const cards = document.querySelectorAll('.product-card');
+
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                card.style.display = text.includes(search) ? 'block' : 'none';
+            });
+        }
+
+        // Cargar productos al iniciar
+        loadProducts();
+    </script>
+</body>
+</html>
